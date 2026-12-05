@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+    <header>
+        <h1>Create Account</h1>
+        <p>Join DataDock and start managing your data</p>
+        {% with message= get_flashed_messages(with_categories=true) %}
+           {% for category, messages in message %}
+               <div class="{{ category }}">
+                    {{ messages }}
+               </div>
+            {% endfor %}
+        {% endwith %}
+    </header>
+    <form action="{{url_for('auth.login')}}" method="post">
+        <input type="text" id="username" name="username" placeholder="Enter your Username">
+        <input type="password" id="password" name="password" placeholder="Enter your password">
+        <button type="submit">submit</button>
+        <a href="{{url_for('auth.register')}}">Don't have an account? Register here</a>
+    </form>
+</body>
+</html>
