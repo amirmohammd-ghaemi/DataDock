@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
-    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
 </head>
 <body>
     <header>
@@ -21,9 +21,19 @@
     <form action="{{url_for('auth.register')}}" method="post">
         <input type="text" name="username" id="username" placeholder="username">
         <input type="password" id="password" name="password" placeholder="password">
+        <div>
+            <p>Password must contain:</p>
+            <ul>
+                <li id="length">At least 8 characters</li>
+                <li id="number">At least one number</li>
+                <li id="uppercase">At least one uppercase letter</li>
+                <li id="special">At least one special character</li>
+            </ul>
+        </div>
         <input type="email" id="email" name="email" placeholder="email">
         <button type="submit">Register</button>
         <a href="{{url_for('auth.login')}}">if you have an account please login</a>
     </form>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@ from app.routes.auth import auth_bp
 from app.extensions import db, login_manager
 from app.routes.main import main_bp
 from app import models
+from app.routes.imports import csvblueprint
 
 
 
@@ -17,6 +18,7 @@ def create_app():
     login_manager.init_app(app)
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
+    app.register_blueprint(csvblueprint)
     with app.app_context():
         db.create_all()
 

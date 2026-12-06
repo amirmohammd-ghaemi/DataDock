@@ -9,6 +9,7 @@ class User(db.Model, UserMixin):
     password=db.Column(db.String(255), nullable=False)
     role=db.Column(db.String(20), nullable=False, default="user")
     created_at=db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+    imports=db.relationship("Import", backref="owner", lazy=True)
 
 
 
@@ -20,3 +21,4 @@ class Import(db.Model):
     successful_rows=db.Column(db.Integer, default=0, nullable=False)
     failed_rows=db.Column(db.Integer, default=0, nullable=False)
     created_at=db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+    user_id=db.Column(db.Integer,db.ForeignKey("user.id"),nullable=False)
