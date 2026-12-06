@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/importstyle.css')}}">
+</head>
+
+<body>
+
+    <aside>
+        <h1>DataDock</h1>
+        <p>Welcome back, {{ current_user.username }}</p>
+        <a href="{{url_for('main.home')}}">Dashboard</a>
+        <a href="{{url_for('csv.importcsv')}}">Import CSV</a>
+        <a href="#">Import history</a>
+        <a href="#">Reports</a>
+        <a href="#">Settings</a>
+        <form action="{{url_for('auth.logout')}}" method="post">
+            <button type="submit" class="logout-btn">logout</button>
+        </form>
+    </aside>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <h1>Import CSV</h1>
+        <p>Upload your CSV file to validate and manage your data.</p>
+
+        <div class="upload-card">
+            <div class="upload-icon">
+                <span>↑</span>
+            </div>
+
+            <h2>Upload your CSV file</h2>
+            <p>Select a CSV file from your computer.</p>
+
+            <form action="{{ url_for('csv.importcsv') }}" method="post" enctype="multipart/form-data">
+
+                <input type="file" id="selection" accept=".csv" name="csv_file" required>
+
+                <label for="selection" class="file-label">
+                    + Choose CSV File
+                </label>
+                <p id="file-name">No file selected</p>
+                <button type="submit">Import File</button>
+            </form>
+        </div>
+    </main>
+    <script src="{{url_for('static',filename='js/import.js')}}"></script>
+</body>
+
+</html>
