@@ -8,10 +8,18 @@ load_dotenv(os.path.join(BASE_DIR, ".env"), override=True)
 
 
 class Config:
-    
-    GOOGLE_REDIRECT_URI = "http://127.0.0.1:5000/oauth2callback"
+
+    GOOGLE_REDIRECT_URI = os.getenv(
+        "GOOGLE_REDIRECT_URI",
+        "http://127.0.0.1:5000/oauth2callback"
+    )
+
+    MAIL_MODE=os.getenv("MAIL_MODE","gmail")
 
     SECRET_KEY = os.getenv("SECRET_KEY")
+
+    if not SECRET_KEY:
+        raise RuntimeError("SECRET_KEY is not configured.")
 
     SQLALCHEMY_DATABASE_URI = "sqlite:///datadock.db"
 

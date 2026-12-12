@@ -8,24 +8,23 @@ from app.services.email_service import send_mail
 from app.services.token_service import generate_reset_token, verify_reset_token
 
 
-
 auth_bp = Blueprint("auth", __name__)
 
 
 @auth_bp.route("/register", methods=["POST", "GET"])
 def register():
     if request.method == "POST":
-        username = request.form.get("username","").strip()
+        username = request.form.get("username", "").strip()
         password = request.form.get("password")
-        email = request.form.get("email","").strip().lower()
+        email = request.form.get("email", "").strip().lower()
         if not username or not password or not email:
             flash("you must fill all of the fileds", "error")
             return redirect(url_for("auth.register"))
         if not email.lower().endswith("@gmail.com"):
             flash("Please enter a valid Gmail address.", "error")
             return redirect(url_for("auth.register"))
-        if len(password)<8:
-            flash("Password must be at least 8 charachters","error")
+        if len(password) < 8:
+            flash("Password must be at least 8 charachters", "error")
             return redirect(url_for("auth.register"))
         existing_user = User.query.filter_by(username=username).first()
         existing_email = User.query.filter_by(email=email).first()
@@ -58,7 +57,7 @@ def login():
             flash("you login successfully", "success")
             login_user(user)
             return redirect(url_for("main.home"))
-        flash("sorry we couldn't find your account please try another one","error")
+        flash("sorry we couldn't find your account please try another one", "error")
         return redirect(url_for("auth.login"))
     return render_template("auth/login.html")
 
@@ -68,7 +67,6 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for("auth.login"))
-
 
 
 @auth_bp.route("/authorize")
@@ -89,7 +87,7 @@ def authorize():
     )
 
     session["oauth_state"] = state
-    session["oauth_code_verifier"]=flow.code_verifier
+    session["oauth_code_verifier"] = flow.code_verifier
 
     return redirect(authorization_url)
 
@@ -97,7 +95,7 @@ def authorize():
 @auth_bp.route("/oauth2callback")
 def oauth2callback():
     state = session.get("oauth_state")
-    code_verifier=session.get("oauth_code_verifier")
+    code_verifier = session.get("oauth_code_verifier")
 
     if not state:
         return "OAuth state is missing.", 400
@@ -130,79 +128,94 @@ def oauth2callback():
         return "Google authorization failed.", 500
 
 
-
-
-
-@auth_bp.route("/forgot-password", methods=["GET","POST"])
+@auth_bp.route("/forgot-password", methods=["GET", "POST"])
 def forgot_password():
-    if request.method=="POST":
-        email=request.form.get("email","").strip().lower()
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+
         if not email:
-            flash("Please Enter your Email address.","error")
-            return redirect(url_for("auth.forgot_password"))
-        user=User.query.filter_by(email=email).first()
-        if not user:
-            flash("If this email is registerd, you will recive a reset link.","info")
+            flash("Please enter your email address.", "error")
             return redirect(url_for("auth.forgot_password"))
 
-        token=generate_reset_token(user)
-        reset_url=url_for(
+        user = User.query.filter_by(email=email).first()
+
+        if not user:
+            flash(
+                "If this email is registered, you will receive a reset link.",
+                "info"
+            )
+            return redirect(url_for("auth.forgot_password"))
+
+        token = generate_reset_token(user)
+
+        reset_url = url_for(
             "auth.reset_password",
             token=token,
             _external=True
         )
-        send_mail(
-            subject="DataDock Password Reset",
-            recipient=email,
-            body=f"""
-                Hello {user.username},We received a request to reset your DataDock password.
 
-                Use the link below to reset your password:
+        try:
+            email_sent = send_mail(
+                subject="DataDock Password Reset",
+                recipient=email,
+                body=f"""
+Hello {user.username},
 
-                {reset_url}
+We received a request to reset your DataDock password.
 
-                This link expires in 30 minutes.
+Use the link below to reset your password:
 
-                If you did not request this change, you can ignore this email.
-                """
-        )
+{reset_url}
 
-        flash("The email sent successfully!")
+This link expires in 30 minutes.
+
+If you did not request this change, you can ignore this email.
+"""
+            )
+
+            if email_sent:
+                flash("Password reset email sent successfully.", "success")
+            else:
+                flash(
+                    "Email service is not configured. Please contact the administrator.",
+                    "error"
+                )
+
+        except Exception:
+            current_app.logger.exception("Password reset email failed.")
+            flash("Could not send the password reset email.", "error")
+
         return redirect(url_for("auth.login"))
 
     return render_template("auth/forgot_password.html")
 
 
-
-
-@auth_bp.route("/reset-password/<token>",methods=["GET", "POST"])
+@auth_bp.route("/reset-password/<token>", methods=["GET", "POST"])
 def reset_password(token):
-    user=verify_reset_token(token)
+    user = verify_reset_token(token)
     if not user:
-        flash("This password reset link is invalid or expired","error")
+        flash("This password reset link is invalid or expired", "error")
         return redirect(url_for("auth.login"))
-    if request.method=="POST":
-        new_password=request.form.get("new-password","").strip()
-        conform_password=request.form.get("confirm-password","").strip()
+    if request.method == "POST":
+        new_password = request.form.get("new-password", "").strip()
+        conform_password = request.form.get("confirm-password", "").strip()
         if not new_password or not conform_password:
             flash("Please filed up all of the fileds", "error")
             return redirect(url_for("auth.reset_password"))
 
-        if new_password !=conform_password:
-            flash("Password do not match.","error")
-            return redirect(url_for("auth.reset_password",token=token))
-
-        if len(new_password)<8:
-            flash("Password must contain at least 8 characters","error")
+        if new_password != conform_password:
+            flash("Password do not match.", "error")
             return redirect(url_for("auth.reset_password", token=token))
 
-        user.password=generate_password_hash(new_password)
+        if len(new_password) < 8:
+            flash("Password must contain at least 8 characters", "error")
+            return redirect(url_for("auth.reset_password", token=token))
+
+        user.password = generate_password_hash(new_password)
 
         db.session.commit()
 
-        flash("Your password has been reset successfully","success")
+        flash("Your password has been reset successfully", "success")
         return redirect(url_for("auth.login"))
-
-
 
     return render_template("auth/reset_password.html", token=token)
