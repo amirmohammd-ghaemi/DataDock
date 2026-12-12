@@ -22,3 +22,4 @@ class Import(db.Model):
     failed_rows=db.Column(db.Integer, default=0, nullable=False)
     created_at=db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     user_id=db.Column(db.Integer,db.ForeignKey("user.id"),nullable=False)
+    storage_path=db.Column(db.String(500), nullable=True)

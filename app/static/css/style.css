@@ -132,3 +132,27 @@ form input:focus {
     opacity: 0;
     transform: translateY(-10px);
 }
+
+.strength-bar{
+    width: 100%;
+    height: 7px;
+    background:#ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#password-progress{
+    width: 0%;
+    height: 100%;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+#strength-text{
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+#message{
+    color: black;
+}

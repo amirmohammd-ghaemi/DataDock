@@ -10,7 +10,7 @@
 
 <body>
     <header>
-        <h1>Create Account</h1>
+        <h1>Sign in</h1>
         <p>Join DataDock and start managing your data</p>
         {% with message= get_flashed_messages(with_categories=true) %}
         {% for category, messages in message %}
@@ -25,6 +25,7 @@
         <input type="password" id="password" name="password" placeholder="Enter your password">
         <button type="submit">submit</button>
         <a href="{{url_for('auth.register')}}">Don't have an account? Register here</a>
+        <a href="{{url_for('auth.forgot_password')}}">Forget Password</a>
     </form>
     <script src="{{url_for('static',filename='js/script.js')}}"></script>
 </body>

@@ -1,5 +1,5 @@
 .error {
-    background-color: #7f1d1d;
+    background-color: #757f1d;
     color: white;
     padding: 12px;
     border-radius: 8px;
@@ -8,6 +8,14 @@
 
 .success {
     background-color: #166534;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.warning{
+    background-color: #ff0505;
     color: white;
     padding: 12px;
     border-radius: 8px;

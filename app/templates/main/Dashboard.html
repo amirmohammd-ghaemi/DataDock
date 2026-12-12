@@ -28,17 +28,21 @@
             <div class="stat-card">
                 <p>Total Imports</p>
                 <img src="https://static.thenounproject.com/png/1295034-200.png" alt="imports" width="48" height="48">
-                <p>0</p>
+                <p>{{ imports|length }}</p>
             </div>
             <div class="stat-card">
-                <p>Successful</p>
+                <p>Total Successful</p>
                 <img src="https://cdn-icons-png.flaticon.com/512/4898/4898707.png" alt="success" width="48" height="48">
-                <p>0</p>
+                <p>{{ successfuls|length }}</p>
             </div>
             <div class="stat-card">
-                <p>Failed</p>
+                <p>Total Failed</p>
                 <img src="https://static.thenounproject.com/png/325831-200.png" alt="failed" width="48" height="48">
-                <p>0</p>
+                <p>{{ faileds|length }}</p>
+            </div>
+            <div class="stat-card">
+                <p>Total Rows Processed</p>
+                <h2>{{ total_rows }}</h2>
             </div>
         </div>
         <section id="recent-imports">
@@ -52,11 +56,13 @@
                     </tr>
                 </thead>
                 <tbody>
+                    {% for item in imports %}
                     <tr>
-                        <td>{{ filename }}</td>
-                        <td>{{ Date }}</td>
-                        <td>{{ status }}</td>
+                        <td>{{ item.filename }}</td>
+                        <td>{{ item.created_at }}</td>
+                        <td>{{ item.status }}</td>
                     </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </section>
