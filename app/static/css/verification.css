@@ -1,0 +1,327 @@
+:root {
+    --bg: #080d1a;
+    --card: rgba(15, 23, 42, 0.82);
+    --border: rgba(148, 163, 184, 0.16);
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background Effects */
+
+.verification-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.verification-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    animation: floating 9s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    width: 350px;
+    height: 350px;
+    background: #2563eb;
+    top: -100px;
+    left: -100px;
+}
+
+.glow-two {
+    width: 400px;
+    height: 400px;
+    background: #7c3aed;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+.glow-three {
+    width: 200px;
+    height: 200px;
+    background: #0ea5e9;
+    top: 45%;
+    left: 60%;
+    animation-delay: 4s;
+}
+
+@keyframes floating {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(30px, -30px);
+    }
+}
+
+/* Main Layout */
+
+.verification-container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+/* Brand */
+
+.verification-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    animation: fadeDown 0.7s ease both;
+}
+
+.verification-brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    box-shadow: 0 5px 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Verification Card */
+
+.verification-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 45px 40px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    animation: cardEntrance 0.8s ease both;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Verification Icon */
+
+.verification-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    box-shadow: 0 0 35px rgba(34, 197, 94, 0.12);
+    animation: iconPop 0.7s ease 0.3s both;
+}
+
+@keyframes iconPop {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.checkmark {
+    width: 23px;
+    height: 40px;
+    border-right: 5px solid #4ade80;
+    border-bottom: 5px solid #4ade80;
+    transform: rotate(45deg);
+    margin-top: -8px;
+    animation: drawCheck 0.5s ease 0.8s both;
+}
+
+@keyframes drawCheck {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 100% 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Text */
+
+.verification-eyebrow {
+    display: block;
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.verification-card h1 {
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.verification-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* Login Button */
+
+.login-button {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(37, 99, 235, 0.25);
+    transition: all 0.3s ease;
+}
+
+.login-button:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+}
+
+.login-button:active {
+    transform: scale(0.97);
+}
+
+.button-arrow {
+    transition: transform 0.3s ease;
+}
+
+.login-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+/* Error State */
+
+body[data-status="error"] .verification-icon {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 35px rgba(239, 68, 68, 0.1);
+}
+
+body[data-status="error"] .checkmark {
+    display: none;
+}
+
+body[data-status="error"] .verification-icon::after {
+    content: "!";
+    color: #f87171;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+body[data-status="error"] .verification-eyebrow {
+    color: #f87171;
+}
+
+/* Footer */
+
+.verification-footer {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 25px;
+    animation: fadeDown 1s ease both;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .verification-card {
+        padding: 35px 22px;
+    }
+
+    .verification-card h1 {
+        font-size: 23px;
+    }
+
+    .verification-icon {
+        width: 78px;
+        height: 78px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

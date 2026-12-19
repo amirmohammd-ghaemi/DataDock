@@ -1,62 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{{url_for('static',filename='css/importstyle.css')}}">
+
+    <title>Import CSV | DataDock</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/importstyle.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-    <aside>
-        <h1>DataDock</h1>
-        <p>Welcome back, {{ current_user.username }}</p>
-        <a href="{{url_for('main.home')}}">Dashboard</a>
-        <a href="{{url_for('csv.importcsv')}}">Import CSV</a>
-        <a href="#">Import history</a>
-        <a href="#">Reports</a>
-        <a href="#">Settings</a>
-        <form action="{{url_for('auth.logout')}}" method="post">
-            <button type="submit" class="logout-btn">logout</button>
-        </form>
-    </aside>
-    <main>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-        {% for category, message in messages %}
-        <div class="{{ category }}">
-            {{ message }}
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h1>DataDock</h1>
+            <p>CSV Management Platform</p>
         </div>
-        {% endfor %}
-        {% endif %}
-        {% endwith %}
 
-        <h1>Import CSV</h1>
-        <p>Upload your CSV file to validate and manage your data.</p>
+        <div class="user-info">
+            <span>Welcome back,</span>
+            <strong>{{ current_user.username }}</strong>
+        </div>
 
-        <div class="upload-card">
-            <div class="upload-icon">
-                <span>↑</span>
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('main.home') }}">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('csv.importcsv') }}" class="active">
+                <i class="fa-solid fa-file-import"></i>
+                Import CSV
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Import History
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <form action="{{ url_for('auth.logout') }}" method="post">
+            <button type="submit" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </form>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <h1>Import CSV</h1>
+            <p>Upload your CSV file to validate and manage your data.</p>
+        </header>
+
+
+        <!-- Flash Messages -->
+        <div class="flash-messages">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+        </div>
+
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+
+            <div class="upload-card">
+
+                <div class="upload-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+
+                <h2>Upload your CSV file</h2>
+
+                <p class="upload-description">
+                    Select a CSV file from your computer to get started.
+                </p>
+
+
+                <form action="{{ url_for('csv.importcsv') }}"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    <input
+                        type="file"
+                        id="selection"
+                        name="csv_file"
+                        accept=".csv"
+                        required
+                    >
+
+                    <label for="selection" class="file-label">
+                        <i class="fa-solid fa-folder-open"></i>
+                        Choose CSV File
+                    </label>
+
+                    <p id="file-name">
+                        No file selected
+                    </p>
+
+                    <button type="submit" class="import-btn">
+                        <i class="fa-solid fa-upload"></i>
+                        Import File
+                    </button>
+
+                </form>
+
             </div>
 
-            <h2>Upload your CSV file</h2>
-            <p>Select a CSV file from your computer.</p>
+        </section>
 
-            <form action="{{ url_for('csv.importcsv') }}" method="post" enctype="multipart/form-data">
-
-                <input type="file" id="selection" accept=".csv" name="csv_file" required>
-
-                <label for="selection" class="file-label">
-                    + Choose CSV File
-                </label>
-                <p id="file-name">No file selected</p>
-                <button type="submit">Import File</button>
-            </form>
-        </div>
     </main>
-    <script src="{{url_for('static',filename='js/import.js')}}"></script>
-</body>
 
+
+    <script src="{{ url_for('static', filename='js/import.js') }}"></script>
+
+</body>
 </html>

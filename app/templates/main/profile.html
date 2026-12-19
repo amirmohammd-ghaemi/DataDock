@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | DataDock</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboardstyle.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">D</div>
+                <span>DataDock</span>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <img src="{{ url_for('main.profile_image') }}" alt="Profile">
+                </div>
+
+                <div class="user-info">
+                    <strong>{{ current_user.username }}</strong>
+                    <span>Personal Workspace</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">WORKSPACE</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="{{ url_for('main.home') }}" class="nav-link">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="{{ url_for('csv.importcsv') }}" class="nav-link">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                        <span>Import CSV</span>
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-clock-history"></i>
+                        <span>Import History</span>
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-bar-chart"></i>
+                        <span>Reports</span>
+                    </a>
+
+                    <a href="{{ url_for('main.profile') }}" class="nav-link active">
+                        <i class="bi bi-person-circle"></i>
+                        <span>My Profile</span>
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">PREFERENCES</span>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+                    <i class="bi bi-lightbulb"></i>
+                    <p>Manage your CSV files and keep your data organized.</p>
+                </div>
+
+                <form action="{{ url_for('auth.logout') }}" method="post">
+                    <button type="submit" class="logout-btn">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+
+            </div>
+
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <button class="sidebar-toggle" id="sidebar-toggle" type="button">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="topbar-title">
+                    <span>WORKSPACE / ACCOUNT</span>
+                    <h1>My Profile</h1>
+                </div>
+
+                <div class="topbar-user">
+                    <div class="topbar-avatar">
+                        <img src="{{ url_for('main.profile_image') }}" alt="Profile">
+                    </div>
+
+                    <span>{{ current_user.username }}</span>
+                </div>
+
+            </header>
+
+            <section class="welcome-section">
+
+                <div>
+                    <span class="welcome-eyebrow">ACCOUNT OVERVIEW</span>
+                    <h2>Welcome, {{ current_user.username }}!</h2>
+                    <p>Manage and review your account information.</p>
+                </div>
+
+            </section>
+
+            <section class="profile-content">
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar-wrapper">
+
+                        <div class="profile-avatar">
+
+                            <img src="{{ url_for('main.profile_image') }}" alt="Profile photo" id="profile-preview">
+
+                            <span id="avatar-placeholder" style="display: none;">
+                                {{ current_user.username[0]|upper }}
+                            </span>
+
+                        </div>
+
+                        <div class="profile-avatar-actions">
+
+                            <label for="profile-upload" class="upload-photo-btn">
+                                <i class="bi bi-camera-fill"></i>
+                                Upload Photo
+                            </label>
+                            <form action="{{ url_for('main.upload_profile_image') }}" method="POST"
+                                enctype="multipart/form-data" id="profile-upload-form">
+                                <input type="file" id="profile-upload" name="profile_image"
+                                    accept="image/jpeg,image/png,image/webp" hidden>
+                            </form>
+
+                            <button type="button" class="remove-photo-btn" id="remove-photo" disabled>
+                                <i class="bi bi-trash3"></i>
+                                Remove Photo
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <h2>{{ current_user.username }}</h2>
+                    <p>{{ current_user.email }}</p>
+
+                    {% if current_user.email_verified %}
+                    <span class="profile-status verified">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Verified Account
+                    </span>
+                    {% else %}
+                    <span class="profile-status unverified">
+                        <i class="bi bi-exclamation-circle-fill"></i>
+                        Email Not Verified
+                    </span>
+                    {% endif %}
+
+                </div>
+                <div class="profile-details">
+
+    <div class="profile-details-header">
+        <h3>Edit Personal Information</h3>
+        <p>Update your profile details.</p>
+    </div>
+
+    <form action="{{ url_for('main.update_profile') }}" method="POST">
+
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input
+                type="text"
+                class="form-control"
+                id="username"
+                name="username"
+                value="{{ current_user.username }}"
+                maxlength="80"
+                required
+            >
+        </div>
+
+             <div class="mb-3">
+                <label for="display_name" class="form-label">Display Name</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="display_name"
+                    name="display_name"
+                    value="{{ current_user.display_name or '' }}"
+                    maxlength="100"
+                    placeholder="Enter your display name">
+            </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i>
+                        Save Changes
+                </button>
+
+                </form>
+
+            </div>
+
+                <div class="profile-details">
+
+                    <div class="profile-details-header">
+                        <h3>Account Information</h3>
+                        <p>Your personal account details.</p>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <div>
+                            <span>Username</span>
+                            <strong>{{ current_user.username }}</strong>
+                        </div>
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <div>
+                            <span>Email Address</span>
+                            <strong>{{ current_user.email }}</strong>
+                        </div>
+                        <i class="bi bi-envelope"></i>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <div>
+                            <span>Account ID</span>
+                            <strong>#{{ current_user.id }}</strong>
+                        </div>
+                        <i class="bi bi-fingerprint"></i>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <div>
+                            <span>Email Verification</span>
+                            <strong>
+                                {{ "Verified" if current_user.email_verified else "Not Verified" }}
+                            </strong>
+                        </div>
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>© DataDock</span>
+                <span>Organize your data. Simplify your workflow.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{url_for('static',filename='js/profile.js')}}"></script>
+</body>
+
+</html>

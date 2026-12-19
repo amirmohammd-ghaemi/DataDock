@@ -1,3 +1,4 @@
+import os
 import csv
 
 def analyze_csv(file_path):
@@ -36,6 +37,13 @@ def analyze_csv(file_path):
                 profile["duplicate_rows"]+=1
             else:
                 seen_rows.add(row_values)
+
+
+            storage_path=save_csv(
+                file=file,
+                upload_folder=current_app.config["UPLOAD_FOLDER"],
+                user_id=current_user.id
+            )
 
 
 

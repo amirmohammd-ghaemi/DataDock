@@ -4,70 +4,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    <link rel="stylesheet" href="{{url_for('static',filename='css/dashboardstyle.css')}}">
+
+    <title>Dashboard | DataDock</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboardstyle.css') }}">
 </head>
 
-<body>
-    <aside>
-        <h1>DataDock</h1>
-        <p>Welcome back, {{ current_user.username }}</p>
-        <a href="{{url_for('main.home')}}">Dashboard</a>
-        <a href="{{url_for('csv.importcsv')}}">Import CSV</a>
-        <a href="#">Import history</a>
-        <a href="#">Reports</a>
-        <a href="#">Settings</a>
-        <form action="{{url_for('auth.logout')}}" method="post">
-            <button type="submit" class="logout-btn">logout</button>
-        </form>
-    </aside>
-    <main>
-        <h1>Dashboard</h1>
-        <p>Welcome to DataDock!</p>
-        <div id="stats-container">
-            <div class="stat-card">
-                <p>Total Imports</p>
-                <img src="https://static.thenounproject.com/png/1295034-200.png" alt="imports" width="48" height="48">
-                <p>{{ imports|length }}</p>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">D</div>
+                <span>DataDock</span>
             </div>
-            <div class="stat-card">
-                <p>Total Successful</p>
-                <img src="https://cdn-icons-png.flaticon.com/512/4898/4898707.png" alt="success" width="48" height="48">
-                <p>{{ successfuls|length }}</p>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <img src="{{ url_for('main.profile_image') }}" alt="Profile">
+                </div>
+
+                <div class="user-info">
+                    <strong>{{ current_user.username }}</strong>
+                    <span>Personal Workspace</span>
+                </div>
             </div>
-            <div class="stat-card">
-                <p>Total Failed</p>
-                <img src="https://static.thenounproject.com/png/325831-200.png" alt="failed" width="48" height="48">
-                <p>{{ faileds|length }}</p>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">WORKSPACE</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="{{ url_for('main.home') }}" class="nav-link active">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="{{ url_for('csv.importcsv') }}" class="nav-link">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                        <span>Import CSV</span>
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-clock-history"></i>
+                        <span>Import History</span>
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-bar-chart"></i>
+                        <span>Reports</span>
+                    </a>
+
+                    <a href="{{url_for('main.profile')}}" class="nav-link">
+                        <i class="bi bi-person-circle"></i>
+                        <span>My profile</span>
+                    </a>
+
+                </nav>
             </div>
-            <div class="stat-card">
-                <p>Total Rows Processed</p>
-                <h2>{{ total_rows }}</h2>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">PREFERENCES</span>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
             </div>
-        </div>
-        <section id="recent-imports">
-            <h2>Recent Imports</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>File name</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in imports %}
-                    <tr>
-                        <td>{{ item.filename }}</td>
-                        <td>{{ item.created_at }}</td>
-                        <td>{{ item.status }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </section>
-    </main>
-    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+                    <i class="bi bi-lightbulb"></i>
+                    <p>Manage your CSV files and keep your data organized.</p>
+                </div>
+
+                <form action="{{ url_for('auth.logout') }}" method="post">
+                    <button type="submit" class="logout-btn">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <!-- Topbar -->
+            <header class="dashboard-topbar">
+
+                <button class="sidebar-toggle" id="sidebar-toggle" type="button">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="topbar-title">
+                    <span>WORKSPACE / OVERVIEW</span>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-user">
+                    <div class="topbar-avatar">
+                        <img src="{{ url_for('main.profile_image') }}" alt="Profile">
+                    </div>
+
+                    <span>{{ current_user.username }}</span>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <div>
+                    <span class="welcome-eyebrow">YOUR DATA WORKSPACE</span>
+
+                    <h2>Welcome back, {{ current_user.username }}!</h2>
+
+                    <p>
+                        Here's what's happening with your data today.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('csv.importcsv') }}" class="primary-action">
+                    <i class="bi bi-plus-lg"></i>
+                    Import New CSV
+                </a>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card stat-blue">
+
+                    <div class="stat-card-top">
+                        <span>Total Imports</span>
+                        <div class="stat-icon">
+                            <i class="bi bi-files"></i>
+                        </div>
+                    </div>
+
+                    <h3>{{ imports|length }}</h3>
+                    <p>All uploaded files</p>
+
+                </div>
+
+
+                <div class="stat-card stat-green">
+
+                    <div class="stat-card-top">
+                        <span>Successful Imports</span>
+                        <div class="stat-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <h3>{{ successfuls|length }}</h3>
+                    <p>Successfully completed</p>
+
+                </div>
+
+
+                <div class="stat-card stat-red">
+
+                    <div class="stat-card-top">
+                        <span>Failed Imports</span>
+                        <div class="stat-icon">
+                            <i class="bi bi-exclamation-circle"></i>
+                        </div>
+                    </div>
+
+                    <h3>{{ faileds|length }}</h3>
+                    <p>Imports requiring attention</p>
+
+                </div>
+
+
+                <div class="stat-card stat-purple">
+
+                    <div class="stat-card-top">
+                        <span>Total Rows Processed</span>
+                        <div class="stat-icon">
+                            <i class="bi bi-table"></i>
+                        </div>
+                    </div>
+
+                    <h3>{{ total_rows }}</h3>
+                    <p>Rows across your imports</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Imports -->
+            <section class="recent-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="section-eyebrow">YOUR ACTIVITY</span>
+                        <h2>Recent Imports</h2>
+                        <p>Keep track of your latest CSV files.</p>
+                    </div>
+
+                    <a href="#" class="view-all-link">
+                        View all
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="imports-table">
+
+                        <thead>
+                            <tr>
+                                <th>FILE NAME</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in imports %}
+
+                            <tr>
+
+                                <td>
+                                    <div class="file-cell">
+                                        <div class="file-icon">
+                                            <i class="bi bi-filetype-csv"></i>
+                                        </div>
+
+                                        <span>{{ item.filename }}</span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {{ item.created_at.strftime('%Y-%m-%d %H:%M') if item.created_at else 'N/A' }}
+                                </td>
+
+                                <td>
+                                    <span class="status-badge status-{{ item.status|lower }}">
+                                        {{ item.status|capitalize }}
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="3" class="empty-state">
+                                    <i class="bi bi-folder2-open"></i>
+                                    <strong>No imports yet</strong>
+                                    <span>Your uploaded CSV files will appear here.</span>
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <span>© DataDock</span>
+                <span>Organize your data. Simplify your workflow.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
 </body>
 
 </html>
