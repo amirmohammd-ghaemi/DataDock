@@ -1,0 +1,29 @@
+
+# Environment variables
+.env
+
+# Google OAuth credentials
+credentials.json
+token.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Flask
+instance/
+
+# IDE
+.vscode/
+
+# Virtual environment
+venv/
+.venv/
+
+# Database
+*.db
+
+# Uploads
+uploads/
