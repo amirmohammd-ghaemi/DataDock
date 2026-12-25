@@ -28,3 +28,8 @@ The project aims to simplify the process of importing, inspecting, and managing 
 ## Project Goals
 
 DataDock is designed to provide a reliable foundation for handling structured data imports while demonstrating practical backend development concepts, including database relationships, authentication, validation logic, and modular application architecture.
+
+
+
+#ATTENATION
+this project is developing please check this project every week
